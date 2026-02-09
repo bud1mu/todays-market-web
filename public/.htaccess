@@ -1,0 +1,25 @@
+DirectoryIndex index.php
+Options -MultiViews
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. JANGAN SENTUH API
+    RewriteRule ^api(/|$) - [L]
+
+    # 2. FILE & FOLDER FISIK
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 3. ROUTE KHUSUS DETAIL/{ID}
+    RewriteRule ^detail/([0-9]+)$ detail.php?id=$1 [L,QSA]
+
+    # 4. BERANDA (ALIAS)
+    RewriteRule ^beranda$ index.php [L,QSA]
+    RewriteRule ^pengaturan$ settings.php [L,QSA]
+
+    # 5. HAPUS .PHP (GENERIC)
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L,QSA]
+</IfModule>

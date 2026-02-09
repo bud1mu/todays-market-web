@@ -1,0 +1,25 @@
+<IfModule mod_rewrite.c>
+    DirectoryIndex index.php
+    Options -MultiViews
+    RewriteEngine On
+
+    # --- ATURAN 1: DETAIL ID (PRETTY URL) ---
+    # Mengubah /detail/123 menjadi detail.php?id=123
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^detail/([0-9]+)$ detail.php?id=$1 [L,QSA]
+
+    # --- ATURAN 2: HAPUS EKSTENSI .PHP (GENERIC) ---
+    # Jika user mengakses /calendar, server akan mencari calendar.php
+    
+    # Cek 1: Pastikan request bukan folder
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Cek 2: Cek apakah file dengan akhiran .php benar-benar ada
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    
+    # Eksekusi: Redirect internal ke file .php tersebut
+    # QSA = Query String Append (Agar parameter ?date=... tetap terbawa)
+    RewriteRule ^(.*)$ $1.php [L,QSA]
+
+</IfModule>
